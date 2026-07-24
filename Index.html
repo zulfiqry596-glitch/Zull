@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#1e293b;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:350px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+h2{
+    text-align:center;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:2px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:20px;
+}
+
+li{
+    background:#f3f4f6;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.done{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>📝 To-Do List</h2>
+
+<div class="input-box">
+<input type="text" id="task" placeholder="Masukkan tugas...">
+<button onclick="addTask()">Tambah</button>
+</div>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+function addTask(){
+    let input=document.getElementById("task");
+    let text=input.value.trim();
+
+    if(text===""){
+        alert("Masukkan tugas terlebih dahulu!");
+        return;
+    }
+
+    let li=document.createElement("li");
+
+    let span=document.createElement("span");
+    span.textContent=text;
+
+    span.onclick=function(){
+        span.classList.toggle("done");
+    }
+
+    let del=document.createElement("button");
+    del.textContent="Hapus";
+    del.className="delete";
+    del.onclick=function(){
+        li.remove();
+    }
+
+    li.appendChild(span);
+    li.appendChild(del);
+
+    document.getElementById("list").appendChild(li);
+
+    input.value="";
+    input.focus();
+}
+
+document.getElementById("task").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        addTask();
+    }
+});
+</script>
+
+</body>
+</html>
